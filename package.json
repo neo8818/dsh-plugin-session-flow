@@ -1,0 +1,46 @@
+{
+  "name": "dsh-plugin-session-flow",
+  "version": "0.1.0",
+  "description": "Add a turn-grouped Flow tab to DeepSeek Harness: short tool summaries, filters, and reconstructed model request JSON",
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "plugin",
+    "session",
+    "flow",
+    "trajectory"
+  ],
+  "license": "MIT",
+  "author": "neo8818",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neo8818/dsh-plugin-session-flow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/neo8818/dsh-plugin-session-flow/issues"
+  },
+  "homepage": "https://github.com/neo8818/dsh-plugin-session-flow#readme",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "LICENSE",
+    "README.md",
+    "README.zh.md"
+  ]
+}

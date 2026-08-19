@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax
+        run: |
+          node --check lib/index.js
+          node --check lib/client.js
+      - name: Package contract
+        run: |
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            if (pkg.name !== 'dsh-plugin-session-flow') throw new Error('unexpected package name');
+            if (pkg.exports['./client'] !== './lib/client.js') throw new Error('missing ./client export');
+            if (pkg.dsh?.client?.platform !== 'web') throw new Error('dsh.client.platform must be web');
+            const client = fs.readFileSync('lib/client.js', 'utf8');
+            if (!client.includes('id: \"dsh-plugin-session-flow\"')) throw new Error('client module id must match package name');
+          "
